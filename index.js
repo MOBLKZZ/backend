@@ -1,11 +1,11 @@
 const express = require('express');
+const cors = require('cors'); // 1. IMPORTA O CORS
 const app = express();
 const PORT = 3000;
 
-// Configura o backend para aceitar dados em formato JSON
+app.use(cors()); // 2. ATIVA O CORS (Libera para qualquer origem)
 app.use(express.json());
 
-// Cria uma rota principal (quando acessar o servidor)
 app.get('/', (req, res) => {
     res.json({ 
         mensagem: "Meu primeiro backend rodando no Termux!", 
@@ -13,7 +13,6 @@ app.get('/', (req, res) => {
     });
 });
 
-// Inicia o servidor na porta 3000
 app.listen(PORT, () => {
     console.log(`Servidor rodando com sucesso na porta ${PORT}`);
 });
