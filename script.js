@@ -1,16 +1,44 @@
-async function consumirBackend() {
-  try {
-    // Faz a requisição para o seu servidor do Termux
-    const resposta = await fetch('http://localhost:3000/');
-    
-    // Transforma a resposta em um objeto JavaScript
-    const dados = await resposta.json();
-    
-    // Mostra a mensagem no console do navegador
-    console.log(dados.mensagem); // Vai exibir: "Meu primeiro backend rodando no Termux!"
-  } catch (erro) {
-    console.error("Erro ao conectar com o Termux:", erro);
+const dropdownBtns = document.querySelectorAll('.dropdown-toggle');
+const themeSwitch = document.querySelector("#themeSwitch");
+
+const saveTheme = localStorage.getItem("saveTheme");
+
+if (saveTheme !== null) {
+  themeSwitch.checked = (saveTheme === "true");
+} else {
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches && themeSwitch) {
+    themeSwitch.checked = true;
   }
 }
 
-consumirBackend();
+dropdownBtns.forEach((dropdownBtn) => {
+  const dropdownContainer = dropdownBtn.closest('.dropdown');
+  const dropdownItems = dropdownContainer.querySelectorAll('.dropdown-item');
+  
+  dropdownItems.forEach(item => {
+    item.addEventListener('click', function(e) {
+      const inputGroups = document.querySelectorAll('.qr-input-group');
+      e.preventDefault(); 
+      
+      dropdownItems.forEach(i => i.classList.remove('active'));
+      this.classList.add('active');
+      
+      const selectType = item.dataset.type;
+      
+      inputGroups.forEach((grup) => grup.classList.add("d-none"));
+      
+      const targetInput = document.querySelector(`#input-${selectType}`);
+      if (targetInput) targetInput.classList.remove("d-none");
+      
+      dropdownBtn.innerHTML = this.innerHTML;
+    });
+  });
+});
+
+themeSwitch.addEventListener("change", () => {
+  localStorage.setItem("saveTheme", themeSwitch.checked);
+});
+
+window.addEventListener("load", () => {
+  document.body.classList.remove("no-transition");
+});

@@ -1,14 +1,119 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Offline</title>
+    <link rel="stylesheet" href="./npm/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="no-transition">
+  <nav class="d-flex justify-content-between align-items-center p-3 bs-main">
+    <h1 class="fs-4 fw-bold m-0 text-body">
+      <svg class="me-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>QR Gen
+    </h1>
+    <div class="d-flex justify-content-center align-items-center gap-3 p-3 rounded-pill">
+      <label class="fs-7 text-muted" for="themeSwitch">
+        <svg class="me-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>Tema escuro
+      </label>
+      <input type="checkbox" id="themeSwitch" class="switch">
+    </div>
+  </nav>
+  
+  <div class="bs-main w-500 p-3 bd rounded d-flex flex-column justify-content-center align-items-start">
+    <span class="fs-7 fw-semibold text-muted text-uppercase mb-2">Conteúdo do QR Code</span>
+
+    <div class="dropdown w-100 mb-3">
+      <button class="btn btn-secondary dropdown-toggle w-100 d-flex justify-content-between align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="d-flex align-items-center">
+          <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Link (URL)
+        </div>
+      </button>
+      <ul class="dropdown-menu bd w-100">
+        <li>
+          <button class="dropdown-item active" type="button" data-type="url">
+            <div class="d-flex align-items-center">
+              <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Link (URL)
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item" type="button" data-type="whatsapp">
+            <div class="d-flex align-items-center">
+              <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WhatsApp
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item" type="button" data-type="text">
+            <div class="d-flex align-items-center">
+              <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Texto Puro
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item" type="button" data-type="wifi">
+            <div class="d-flex align-items-center">
+              <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>Rede Wi-Fi
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="dropdown-item" type="button" data-type="email">
+            <div class="d-flex align-items-center">
+              <svg class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>E-mail
+            </div>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div id="inputContainer" class="w-100">
+      
+      <div class="qr-input-group" id="input-url">
+        <label class="form-label fs-7 text-muted" shortcut="url">URL do Site</label>
+        <input type="url" class="input form-control" placeholder="https://exemplo.com">
+      </div>
+
+      <div class="qr-input-group d-none" id="input-whatsapp">
+        <label class="form-label fs-7 text-muted">Número do WhatsApp</label>
+        <input type="tel" class="input form-control" placeholder="+55 (11) 99999-9999">
+      </div>
+
+      <div class="qr-input-group d-none" id="input-text">
+        <label class="form-label fs-7 text-muted">Seu Texto</label>
+        <textarea class="input form-control" rows="3" placeholder="Digite o texto aqui..."></textarea>
+      </div>
+
+      <div class="qr-input-group d-none" id="input-wifi">
+        <div class="mb-2">
+          <label class="form-label fs-7 text-muted">Nome da Rede (SSID)</label>
+          <input type="text" class="input form-control" placeholder="Nome do Wi-Fi">
+        </div>
+        <div>
+          <label class="form-label fs-7 text-muted">Senha da Rede</label>
+          <input type="password" class="input form-control" placeholder="Senha do Wi-Fi">
+        </div>
+      </div>
+
+      <div class="qr-input-group d-none" id="input-email">
+        <div class="mb-2">
+          <label class="form-label fs-7 text-muted">E-mail de Destino</label>
+          <input type="email" class="input form-control" placeholder="exemplo@email.com">
+        </div>
+        <div>
+          <label class="form-label fs-7 text-muted">Assunto</label>
+          <input type="text" class="input form-control" placeholder="Assunto do e-mail">
+        </div>
+      </div>
+
+    </div>
+  </div>
+  
+  <script src="./npm/bootstrap.bundle.min.js"></script>
+  <script src="./npm/qr-code-styling.js"></script>
   <script src="script.js"></script>
 </body>
-
 </html>
+  
